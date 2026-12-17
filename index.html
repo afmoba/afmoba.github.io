@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFMOBA — American Family Medicine Obstetrics Association</title>
+    <meta name="description" content="The American Family Medicine Obstetrics Association (AFMOBA) supports family medicine physicians who provide obstetric care in rural and underserved communities.">
+    <link rel="canonical" href="https://afmoba.org/">
+    <meta name="theme-color" content="#F5F5F0">
+
+    <!-- Icons -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="icon-512.png" sizes="512x512">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AFMOBA">
+    <meta property="og:title" content="AFMOBA — American Family Medicine Obstetrics Association">
+    <meta property="og:description" content="Supporting family medicine physicians who provide obstetric care, so more communities can get maternity care close to home.">
+    <meta property="og:url" content="https://afmoba.org/">
+    <meta property="og:image" content="https://afmoba.org/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AFMOBA logo with the full name, American Family Medicine Obstetrics Association">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            /* Keep anchor targets and focused controls below the fixed navigation. */
+            scroll-padding-top: 7rem;
+        }
+
+        :focus-visible {
+            outline: 3px solid currentColor;
+            outline-offset: 4px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        .mobile-menu-panel {
+            max-height: calc(100dvh - 7rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .mobile-menu-panel a:focus-visible {
+            outline-offset: -3px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            @keyframes enter {
+                from { opacity: 0.7; transform: translateY(8px); }
+            }
+
+            .reveal { animation: enter 350ms ease-out backwards; }
+            .reveal-delay-1 { animation-delay: 60ms; }
+            .reveal-delay-2 { animation-delay: 120ms; }
+        }
+
+        /* Challenge statistic */
+        .stat-number {
+            font-size: clamp(3.25rem, 8vw, 4.75rem);
+            line-height: 1;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+        }
+
+        /* Image frame and tint */
+        .story-image-frame {
+            padding: 0.75rem;
+            border-radius: 1.75rem;
+            border: 1px solid #E8E6E1;
+            background: #FFFFFF;
+            box-shadow: 0 20px 56px rgba(15, 23, 42, 0.08);
+        }
+
+        .story-image {
+            position: relative;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: #0F172A;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(0.92) contrast(1.02);
+        }
+
+        .story-image-tint {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 55%, rgba(15, 23, 42, 0.28) 100%);
+            pointer-events: none;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+            max-width: 68rem;
+            margin-inline: auto;
+        }
+
+        .board-member {
+            border: 1px solid #E8E6E1;
+            border-radius: 1.5rem;
+            background: #FFFFFF;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+        }
+
+        .board-member summary {
+            display: grid;
+            grid-template-columns: 4rem minmax(0, 1fr);
+            grid-template-areas: "portrait name" "portrait role" "portrait action";
+            column-gap: 0.75rem;
+            row-gap: 0.375rem;
+            align-items: center;
+            padding: 1rem;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .board-member summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .board-member summary:hover {
+            background: rgba(232, 93, 78, 0.05);
+        }
+
+        .board-member summary:focus-visible {
+            outline: 3px solid #E85D4E;
+            outline-offset: -3px;
+        }
+
+        .board-portrait-frame {
+            grid-area: portrait;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            padding: 0.25rem;
+            border: 1px solid #E8E6E1;
+            border-radius: 0.875rem;
+            background: #F5F5F0;
+        }
+
+        .board-portrait {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 0.625rem;
+            object-fit: cover;
+            object-position: center 18%;
+            filter: saturate(0.92) contrast(1.02);
+        }
+
+        .board-member-name {
+            grid-area: name;
+            white-space: nowrap;
+            font-family: "Playfair Display", serif;
+            font-size: 1.125rem;
+            font-weight: 500;
+            line-height: 1.15;
+            color: #0F172A;
+        }
+
+        .board-member-role {
+            grid-area: role;
+            font-size: 0.75rem;
+            line-height: 1.45;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #B93A2D;
+        }
+
+        .board-member-action {
+            grid-area: action;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.375rem;
+            border-top: 1px solid #E8E6E1;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        .board-member-close,
+        .board-member[open] .board-member-read {
+            display: none;
+        }
+
+        .board-member[open] .board-member-close {
+            display: inline;
+        }
+
+        .board-bio-chevron {
+            transition: transform 200ms ease;
+        }
+
+        .board-member[open] .board-bio-chevron {
+            transform: rotate(180deg);
+        }
+
+        .board-bio-copy {
+            padding: 0 1rem 1rem;
+            border-top: 1px solid #E8E6E1;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .board-bio-workplace {
+            margin: 1rem 0 0.5rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        @media (min-width: 768px) {
+            .board-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .board-member summary {
+                grid-template-columns: 5rem minmax(0, 1fr);
+                column-gap: 1rem;
+                padding: 1.25rem;
+            }
+
+            .board-member-name {
+                font-size: 1.375rem;
+            }
+
+            .board-bio-copy {
+                padding: 0 1.25rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 359px) {
+            .board-member summary {
+                grid-template-columns: 3rem minmax(0, 1fr);
+                column-gap: 0.5rem;
+                padding: 0.75rem;
+            }
+
+            .board-member-name {
+                font-size: 1rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .board-bio-chevron {
+                transition: none;
+            }
+        }
+
+        .nav-shell {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Brand link sizing */
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            flex-shrink: 0;
+            max-width: calc(100vw - 5.5rem);
+            padding: 0.125rem 0;
+            line-height: 0;
+        }
+
+        .brand-link:focus-visible {
+            outline: 2px solid #E85D4E;
+            outline-offset: 5px;
+        }
+
+        /* Size the logo lockup by width so height follows the artwork proportions. */
+        .brand-logo-shell {
+            display: block;
+            width: clamp(8.9rem, 8.05rem + 2.85vw, 10.85rem);
+            max-width: 100%;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .nav-link {
+            position: relative;
+            color: #475569;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            transition: color 200ms ease;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -0.5rem;
+            height: 2px;
+            border-radius: 9999px;
+            background: #E85D4E;
+            opacity: 0;
+            transform: scaleX(0.35);
+            transform-origin: center;
+            transition: transform 200ms ease, opacity 200ms ease;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            color: #0F172A;
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus-visible::after {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        @media (max-width: 640px) {
+            /* Phone logo width leaves room for the menu button. */
+            .brand-link {
+                max-width: calc(100vw - 5rem);
+            }
+
+            .brand-logo-shell {
+                width: clamp(8.4rem, 7.85rem + 2.8vw, 9.35rem);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-background text-text antialiased">
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:p-4">Skip to content</a>
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-2 right-2 sm:left-4 sm:right-4 md:left-8 md:right-8 lg:left-12 lg:right-12 z-50" aria-label="Main">
+        <div class="max-w-6xl mx-auto">
+            <div class="nav-shell flex items-center justify-between gap-3 lg:gap-7 h-[4.5rem] lg:h-[5rem] px-3 sm:px-4 lg:px-6 backdrop-blur-xl rounded-full border border-warm-gray">
+                <a href="#" class="brand-link" aria-label="AFMOBA, American Family Medicine Obstetrics Association, home">
+                    <span class="brand-logo-shell">
+                        <img src="logo.png" width="1577" height="672" alt="" aria-hidden="true" class="brand-logo" fetchpriority="high" decoding="async">
+                    </span>
+                </a>
+                <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+                    <a href="#mission" class="nav-link">Mission</a>
+                    <a href="#problem" class="nav-link">The Challenge</a>
+                    <a href="#approach" class="nav-link">Our Approach</a>
+                    <a href="#board" class="nav-link">Board</a>
+                    <a href="#get-involved" class="nav-link">Get Involved</a>
+                </div>
+                <noscript><a class="lg:hidden p-3" href="#footer-nav">Menu</a></noscript>
+                <button id="mobile-menu-btn" class="hidden lg:hidden h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-warm-gray bg-white/75 text-text shadow-sm shadow-primary/5 transition-colors duration-200 hover:bg-white" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+                    <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="mobile-menu-icon-close" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div hidden id="mobile-menu-backdrop" class="lg:hidden fixed inset-0 z-40 bg-primary/20"></div>
+
+    <!-- Mobile menu -->
+    <nav hidden id="mobile-menu" aria-label="Mobile" class="mobile-menu-panel lg:hidden fixed left-2 right-2 sm:left-4 sm:right-4 md:left-8 md:right-8 top-24 z-50">
+        <div class="overflow-hidden rounded-3xl border border-warm-gray bg-white/95 backdrop-blur-xl shadow-2xl shadow-primary/10">
+            <div class="px-2 py-3 space-y-1">
+                <a href="#mission" class="block rounded-xl px-4 py-3 text-text-muted hover:bg-accent/5 hover:text-primary transition-colors font-medium">Mission</a>
+                <a href="#problem" class="block rounded-xl px-4 py-3 text-text-muted hover:bg-accent/5 hover:text-primary transition-colors font-medium">The Challenge</a>
+                <a href="#approach" class="block rounded-xl px-4 py-3 text-text-muted hover:bg-accent/5 hover:text-primary transition-colors font-medium">Our Approach</a>
+                <a href="#board" class="block rounded-xl px-4 py-3 text-text-muted hover:bg-accent/5 hover:text-primary transition-colors font-medium">Board</a>
+                <a href="#get-involved" class="block rounded-xl px-4 py-3 text-text-muted hover:bg-accent/5 hover:text-primary transition-colors font-medium">Get Involved</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main" tabindex="-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-32 pb-14 md:pt-36 md:pb-20 lg:pt-44 lg:pb-24 bg-gradient-to-b from-white to-background">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+                <!-- Left column - Main headline -->
+                <div class="lg:col-span-8 reveal">
+                    <p class="text-accent-ink text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase mb-5 max-w-xl leading-relaxed">American Family Medicine Obstetrics Association</p>
+                    <h1 class="font-display text-[clamp(2.5rem,13vw,3rem)] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] font-medium text-primary leading-[0.95] tracking-tight max-w-4xl">
+                        Ending<br/>
+                        <span class="text-accent">Maternity Care</span><br/>
+                        Deserts
+                    </h1>
+                </div>
+
+                <!-- Right column - Subhead and CTA -->
+                <div class="lg:col-span-4 reveal reveal-delay-1 lg:pb-3">
+                    <div class="max-w-md lg:ml-auto">
+                        <p class="text-lg md:text-xl text-text-muted leading-relaxed mb-7">
+                            Every family deserves obstetric care close to home. AFMOBA supports family physicians who provide that care in rural and underserved communities.
+                        </p>
+                        <a href="#mission" class="inline-flex items-center text-primary font-semibold hover:text-accent-ink transition-colors duration-200 group">
+                            Explore our mission
+                            <svg class="ml-2 w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-16 md:py-24 bg-surface border-t border-warm-gray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="mb-8 md:mb-10 reveal">
+                <span class="text-accent-ink text-sm font-semibold tracking-wider uppercase mb-4 block">Mission</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight max-w-4xl">
+                    Training and support for family physicians who deliver babies
+                </h2>
+            </div>
+
+            <!-- Supporting mission detail -->
+            <div class="max-w-3xl mb-12 md:mb-16 reveal reveal-delay-1">
+                <p class="text-lg md:text-xl text-text-muted leading-relaxed">
+                    We work to expand obstetric training for family physicians and connect them with colleagues in obstetrics and gynecology. Our goal is for families to find care in their own communities throughout pregnancy, childbirth, and recovery.
+                </p>
+            </div>
+
+            <!-- Values grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 md:gap-y-10 pt-10 md:pt-12 border-t border-warm-gray">
+                <!-- Core Value 1 -->
+                <div class="reveal reveal-delay-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary">Equity</h3>
+                    </div>
+                    <p class="text-text-muted leading-relaxed">Everyone deserves accessible, comprehensive obstetric care, wherever they live.</p>
+                </div>
+
+                <!-- Core Value 2 -->
+                <div class="reveal reveal-delay-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary">Collaboration</h3>
+                    </div>
+                    <p class="text-text-muted leading-relaxed">Working across specialties and institutions to build care models that last.</p>
+                </div>
+
+                <!-- Core Value 3 -->
+                <div class="reveal reveal-delay-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary">Capacity Building</h3>
+                    </div>
+                    <p class="text-text-muted leading-relaxed">Training and supporting family medicine physicians to provide obstetric care.</p>
+                </div>
+
+                <!-- Core Value 4 -->
+                <div class="reveal reveal-delay-2">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary">Sustainability</h3>
+                    </div>
+                    <p class="text-text-muted leading-relaxed">Seeking long-term change through education, advocacy, and evidence-based care.</p>
+                </div>
+
+                <!-- Core Value 5 -->
+                <div class="reveal reveal-delay-2">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-accent-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-primary">Community & Evidence</h3>
+                    </div>
+                    <p class="text-text-muted leading-relaxed">Connecting family medicine obstetric physicians in academic and community practice to create measurable change.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Challenge Section -->
+    <section id="problem" class="py-16 md:py-24 bg-background border-t border-warm-gray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <!-- Text content -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-accent-ink text-sm font-semibold tracking-wider uppercase mb-4 block">The Challenge</span>
+                    <h2 class="text-3xl md:text-4xl font-semibold text-primary leading-tight mb-8">
+                        Too many U.S. communities lack nearby obstetric care
+                    </h2>
+
+                    <!-- Sourced statistic -->
+                    <figure class="mb-8 border-l-4 border-accent pl-5">
+                        <p class="stat-number text-primary">34.6%</p>
+                        <figcaption class="mt-2 text-text leading-relaxed">
+                            of U.S. counties are maternity care deserts.
+                            <span class="block mt-1 text-sm text-text-muted">Source: <a href="https://www.marchofdimes.org/peristats/reports/united-states/maternity-care-deserts/maternity-care-access" class="font-medium text-accent-ink underline underline-offset-2 hover:text-primary">March of Dimes, 2026</a></span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="space-y-4">
+                        <p class="text-text-muted leading-relaxed">
+                            A maternity care desert is a county with no obstetric clinicians and no hospital or birth center offering obstetric care. For families in rural areas, that can mean long trips for prenatal visits and delivery.
+                        </p>
+                        <p class="text-text-muted leading-relaxed">
+                            With obstetric training, family physicians can care for patients before, during, and after pregnancy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photo by RDNE Stock project on Pexels: https://www.pexels.com/photo/smiling-patient-and-doctor-shaking-hands-8313224/ -->
+                <div class="lg:col-span-7 reveal reveal-delay-1">
+                    <figure class="story-image-frame">
+                        <div class="story-image h-72 sm:h-80 md:h-[26rem]">
+                            <img
+                                src="consultation.webp"
+                                width="1360" height="1050"
+                                alt="A doctor and a patient shaking hands during a consultation"
+                                loading="lazy" decoding="async"
+                            >
+                            <div class="story-image-tint"></div>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach Section -->
+    <section id="approach" class="py-16 md:py-24 bg-surface border-t border-warm-gray">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section header -->
+            <div class="mb-8 md:mb-12 reveal">
+                <span class="text-accent-ink text-sm font-semibold tracking-wider uppercase mb-4 block">Our Approach</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight max-w-3xl">
+                    Four strategies to increase obstetric capacity
+                </h2>
+            </div>
+
+            <!-- Strategy steps -->
+            <ol class="border-b border-warm-gray">
+                <!-- Strategy 1 -->
+                <li class="py-7 md:py-9 border-t border-warm-gray reveal">
+                    <div class="grid md:grid-cols-12 gap-2 md:gap-8 items-baseline">
+                        <div class="md:col-span-2">
+                            <span class="text-3xl md:text-5xl font-light text-accent" aria-hidden="true">01</span>
+                        </div>
+                        <div class="md:col-span-10">
+                            <h3 class="text-xl md:text-2xl font-semibold text-primary mb-2 md:mb-3">Support Family Medicine Physicians</h3>
+                            <p class="text-text-muted leading-relaxed max-w-2xl">
+                                Invest in family medicine physicians and trainees who provide obstetric care, with resources, mentorship, and advocacy that help them thrive in their communities.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Strategy 2 -->
+                <li class="py-7 md:py-9 border-t border-warm-gray reveal">
+                    <div class="grid md:grid-cols-12 gap-2 md:gap-8 items-baseline">
+                        <div class="md:col-span-2">
+                            <span class="text-3xl md:text-5xl font-light text-accent" aria-hidden="true">02</span>
+                        </div>
+                        <div class="md:col-span-10">
+                            <h3 class="text-xl md:text-2xl font-semibold text-primary mb-2 md:mb-3">Enhance Training Programs</h3>
+                            <p class="text-text-muted leading-relaxed max-w-2xl">
+                                Strengthen family medicine obstetrics residency tracks and fellowships by improving curricula, expanding ALSO (Advanced Life Support in Obstetrics) training, and supporting fellowship quality improvement.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Strategy 3 -->
+                <li class="py-7 md:py-9 border-t border-warm-gray reveal">
+                    <div class="grid md:grid-cols-12 gap-2 md:gap-8 items-baseline">
+                        <div class="md:col-span-2">
+                            <span class="text-3xl md:text-5xl font-light text-accent" aria-hidden="true">03</span>
+                        </div>
+                        <div class="md:col-span-10">
+                            <h3 class="text-xl md:text-2xl font-semibold text-primary mb-2 md:mb-3">Build Sustainable Partnerships</h3>
+                            <p class="text-text-muted leading-relaxed max-w-2xl">
+                                Work with obstetrics and gynecology departments, hospital systems, and credentialing bodies on collaborative care models that expand access while maintaining high-quality care.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Strategy 4 -->
+                <li class="py-7 md:py-9 border-t border-warm-gray reveal">
+                    <div class="grid md:grid-cols-12 gap-2 md:gap-8 items-baseline">
+                        <div class="md:col-span-2">
+                            <span class="text-3xl md:text-5xl font-light text-accent" aria-hidden="true">04</span>
+                        </div>
+                        <div class="md:col-span-10">
+                            <h3 class="text-xl md:text-2xl font-semibold text-primary mb-2 md:mb-3">Advance Education & Policy</h3>
+                            <p class="text-text-muted leading-relaxed max-w-2xl">
+                                Offer obstetric education for learners at every stage of training, and advocate for policies that recognize the role of family medicine obstetric care in the health care system.
+                            </p>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Board Section -->
+    <section id="board" class="py-16 md:py-24 bg-background border-t border-warm-gray">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8 md:mb-12 reveal">
+                <span class="text-accent-ink text-sm font-semibold tracking-wider uppercase mb-4 block">Board</span>
+                <div class="grid lg:grid-cols-12 gap-4 lg:gap-12 items-end">
+                    <h2 class="lg:col-span-7 text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight">
+                        Board leadership rooted in full-spectrum care
+                    </h2>
+                    <p class="lg:col-span-5 text-lg text-text-muted leading-relaxed">
+                        Our board brings clinical, educational, and systems leadership experience to rebuilding maternity care close to home.
+                    </p>
+                </div>
+            </div>
+
+            <div class="board-grid">
+                <details class="board-member">
+                    <summary>
+                        <span class="board-portrait-frame"><img src="suna.jpg" width="160" height="200" alt="Portrait of Dr. Suna Soguktas" loading="lazy" decoding="async" class="board-portrait"></span>
+                        <span class="board-member-name">Dr. Suna Soguktas, MD</span>
+                        <span class="board-member-role">President</span>
+                        <span class="board-member-action"><span class="board-member-read">Read bio</span><span class="board-member-close">Close bio</span><span class="board-bio-chevron" aria-hidden="true">⌄</span></span>
+                    </summary>
+                    <div class="board-bio-copy">
+                        <p class="board-bio-workplace">Mary Washington Healthcare — Director, Family Medicine OB Fellowship Program</p>
+                        <p>Dr. Suna Soguktas directs the Family Medicine OB Fellowship Program at Mary Washington Healthcare. She completed OB/GYN training abroad before pursuing Family Medicine residency in the United States, giving her a dual training background in obstetrics and family medicine. Her work focuses on expanding obstetric skills among Family Medicine physicians and preparing fellows to deliver comprehensive maternity care in underserved communities. Through fellowship leadership and AFMOBA board service, Dr. Soguktas supports training pathways that address maternity care deserts and strengthen local obstetric capacity.</p>
+                    </div>
+                </details>
+
+                <details class="board-member">
+                    <summary>
+                        <span class="board-portrait-frame"><img src="natalie.jpg" width="160" height="200" alt="Portrait of Dr. Natalie Hua" loading="lazy" decoding="async" class="board-portrait"></span>
+                        <span class="board-member-name">Dr. Natalie Hua, MD</span>
+                        <span class="board-member-role">Secretary</span>
+                        <span class="board-member-action"><span class="board-member-read">Read bio</span><span class="board-member-close">Close bio</span><span class="board-bio-chevron" aria-hidden="true">⌄</span></span>
+                    </summary>
+                    <div class="board-bio-copy">
+                        <p class="board-bio-workplace">Mohawk Valley Health System — Associate Program Director, Family Medicine Residency Program</p>
+                        <p>Dr. Natalie Hua is a board-certified family physician who practices full-spectrum family medicine with obstetric care and serves as Associate Program Director of the Family Medicine Residency Program at Mohawk Valley Health System. She directs the Comprehensive Maternity Care Individualized Learning Track and works on maternity care education, faculty development, point-of-care ultrasound, maternal-child health, and Family Medicine Obstetrics workforce development. Through AFMOBA, Dr. Hua focuses on education, mentorship, collaboration, and sustainable training programs that help more communities access high-quality maternity care close to home.</p>
+                    </div>
+                </details>
+
+                <details class="board-member">
+                    <summary>
+                        <span class="board-portrait-frame"><img src="katy.jpg" width="160" height="200" alt="Portrait of Dr. Katryna Peacock" loading="lazy" decoding="async" class="board-portrait"></span>
+                        <span class="board-member-name">Dr. Katryna Peacock, DO</span>
+                        <span class="board-member-role">Treasurer</span>
+                        <span class="board-member-action"><span class="board-member-read">Read bio</span><span class="board-member-close">Close bio</span><span class="board-bio-chevron" aria-hidden="true">⌄</span></span>
+                    </summary>
+                    <div class="board-bio-copy">
+                        <p class="board-bio-workplace">University of Michigan Health Sparrow — Core faculty, Family Medicine Residency Program</p>
+                        <p>Dr. Katryna Peacock serves as core faculty for University of Michigan Health Sparrow’s Family Medicine Residency Program. She practices full-spectrum Family Medicine, including obstetrics, breastfeeding medicine, substance use disorder care, and gender-affirming care. Dr. Peacock works closely with residents in the OB track and supports training that prepares family physicians to provide comprehensive care across the lifespan. Through AFMOBA board service, she contributes residency education and clinical practice experience to efforts that strengthen Family Medicine Obstetrics training and improve access to care.</p>
+                    </div>
+                </details>
+
+                <details class="board-member">
+                    <summary>
+                        <span class="board-portrait-frame"><img src="sarah.jpg" width="160" height="200" alt="Portrait of Dr. Sarah Irving" loading="lazy" decoding="async" class="board-portrait"></span>
+                        <span class="board-member-name">Dr. Sarah Irving, MD</span>
+                        <span class="board-member-role">Education Lead</span>
+                        <span class="board-member-action"><span class="board-member-read">Read bio</span><span class="board-member-close">Close bio</span><span class="board-bio-chevron" aria-hidden="true">⌄</span></span>
+                    </summary>
+                    <div class="board-bio-copy">
+                        <p class="board-bio-workplace">Moses Cone Memorial Hospital — Family Medicine OB Fellow</p>
+                        <p>Dr. Sarah Irving is a board-certified family physician and Family Medicine OB Fellow at Moses Cone Memorial Hospital. Since 2003, she has practiced in rural Maine and served as core faculty and Program Director for the Family Medicine Residency at Northern Light Eastern Maine Medical Center. She returned to training to build advanced skills in surgical high-risk obstetrics and plans to return to Maine. Dr. Irving brings rural practice, bedside teaching, physician leadership, community medicine, advocacy, and residency education experience to AFMOBA’s work.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section id="get-involved" class="py-16 md:py-24 bg-surface border-t border-warm-gray">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <span class="text-accent-ink text-sm font-semibold tracking-wider uppercase mb-4 block">Get Involved</span>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold text-primary leading-tight mb-6">
+                Join us in ending maternity care deserts
+            </h2>
+            <p class="text-lg md:text-xl text-text-muted mb-8 max-w-2xl mx-auto leading-relaxed">
+                Do you practice or teach obstetrics, want to learn more, or see a way to work together? Tell us about your community and how you’d like to get involved.
+            </p>
+
+            <a href="mailto:info@afmoba.org" class="inline-flex items-center gap-3 px-7 py-4 bg-primary text-white font-semibold rounded-full shadow-lg shadow-primary/10 hover:bg-secondary transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                Email info@afmoba.org
+            </a>
+
+            <p class="text-sm text-text-muted mt-6 max-w-md mx-auto leading-relaxed">
+                For general inquiries only. Please don’t send patient or personal health information; we can’t provide medical advice.
+            </p>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-10 md:gap-24 mb-10 md:mb-12">
+                <!-- Brand -->
+                <div>
+                    <img src="logo.png" width="1577" height="672" class="w-44 brightness-0 invert mb-4" alt="AFMOBA">
+                    <p class="text-white/75 max-w-md leading-relaxed">
+                        The American Family Medicine Obstetrics Association works to end maternity care deserts by supporting family medicine physicians who provide obstetric care in rural and underserved communities.
+                    </p>
+                </div>
+
+                <!-- Links -->
+                <div class="grid min-[400px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-8">
+                    <nav id="footer-nav" aria-label="Footer">
+                        <p class="font-semibold mb-4 text-white">Navigation</p>
+                        <ul class="space-y-2">
+                            <li><a href="#mission" class="text-white/75 hover:text-white transition-colors duration-200">Mission</a></li>
+                            <li><a href="#problem" class="text-white/75 hover:text-white transition-colors duration-200">The Challenge</a></li>
+                            <li><a href="#approach" class="text-white/75 hover:text-white transition-colors duration-200">Our Approach</a></li>
+                            <li><a href="#board" class="text-white/75 hover:text-white transition-colors duration-200">Board</a></li>
+                            <li><a href="#get-involved" class="text-white/75 hover:text-white transition-colors duration-200">Get Involved</a></li>
+                        </ul>
+                    </nav>
+                    <div>
+                        <p class="font-semibold mb-4 text-white">Contact</p>
+                        <a href="mailto:info@afmoba.org" class="text-white/90 underline decoration-accent underline-offset-4 hover:text-white break-all">info@afmoba.org</a>
+                        <p class="text-white/65 text-sm mt-3 leading-relaxed">General inquiries only; no patient information.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/15">
+                <p class="text-white/65 text-sm">
+                    © 2026 American Family Medicine Obstetrics Association
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        mobileMenuBtn.classList.replace('hidden', 'inline-flex');
+
+        function showMenu(open) {
+            mobileMenu.hidden = !open;
+            mobileMenuBackdrop.hidden = !open;
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            document.getElementById('mobile-menu-icon-open').classList.toggle('hidden', open);
+            document.getElementById('mobile-menu-icon-close').classList.toggle('hidden', !open);
+        }
+
+        mobileMenuBtn.addEventListener('click', () => showMenu(mobileMenu.hidden));
+        mobileMenuBackdrop.addEventListener('click', () => showMenu(false));
+        mobileMenu.addEventListener('click', event => {
+            if (event.target.closest('a')) showMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || mobileMenu.hidden) return;
+            showMenu(false);
+            mobileMenuBtn.focus();
+        });
+        document.addEventListener('focusin', event => {
+            if (mobileMenu.hidden || event.target === mobileMenuBtn || mobileMenu.contains(event.target)) return;
+            showMenu(false);
+        });
+        matchMedia('(min-width: 1024px)').addEventListener('change', () => showMenu(false));
+    </script>
+</body>
+</html>
